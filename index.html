@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparatif Prix m² - Val d'Europe Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bar-grow { animation: growBar 1s ease-out forwards; transform-origin: left; }
+        @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    </style>
+</head>
+<body class="bg-gray-100 p-6">
+
+    <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Coût du $m^2$ : L'Argument Compétitif</h2>
+            <p class="mt-2 text-slate-600 text-lg">Prix de vente moyen (€) du $m^2$ dans le résidentiel haut de gamme (2025/2026).</p>
+        </div>
+
+        <div id="chart-container" class="space-y-5">
+            </div>
+
+        <div class="mt-12 pt-6 border-t border-gray-100 text-center text-xs text-gray-500 space-y-2">
+            <p>NB : Les prix sont des moyennes indicatives du marché "Premium" et peuvent varier selon les quartiers exacts.</p>
+            <p>Source : Synthèse d'indices immobiliers internationaux (Knight Frank, JLL, Savills), estimations 2025/2026.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const data = [
+            { city: "Hong Kong", value: 38500, color: "red" },
+            { city: "New York (Manhattan)", value: 29800, color: "indigo" },
+            { city: "Londres (QCA)", value: 26200, color: "blue" },
+            { city: "Paris (Centre)", value: 14500, color: "yellow" },
+            { city: "Séoul", value: 13900, color: "blue" },
+            { city: "Pékin", value: 12100, color: "red" },
+            { city: "Francfort", value: 9200, color: "slate" },
+            { city: "Johannesburg", value: 1950, color: "green" },
+            { city: "Val d'Europe", value: 3900, color: "yellow", special: true }
+        ];
+
+        // Sort data by value (descending)
+        data.sort((a, b) => b.value - a.value);
+
+        const maxValue = data[0].value;
+        const container = document.getElementById('chart-container');
+
+        data.forEach(item => {
+            const barWidth = (item.value / maxValue) * 100;
+            const barColor = item.special ? 'bg-yellow-500' : `bg-${item.color}-600`;
+            const textColor = item.special ? 'text-yellow-600 font-bold' : 'text-slate-800';
+
+            const barHtml = `
+                <div class="flex items-center space-x-4">
+                    <div class="w-32 text-right">
+                        <span class="text-sm ${textColor}">${item.city}</span>
+                    </div>
+                    <div class="flex-1 bg-gray-100 rounded-full h-4 overflow-hidden relative">
+                        <div class="bar-grow ${barColor} h-full rounded-full" style="width: ${barWidth}%;"></div>
+                        <span class="absolute inset-y-0 right-2 flex items-center text-xs font-bold ${item.special ? 'text-slate-900' : 'text-gray-400'}">
+                            ${item.value.toLocaleString('fr-FR')} €
+                        </span>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += barHtml;
+        });
+    </script>
+</body>
+</html>
